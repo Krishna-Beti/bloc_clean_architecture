@@ -85,21 +85,22 @@ handleErrorResponse(
       showErrorToast(context, errorMessage);
     }
   } else if (e.type == DioExceptionType.sendTimeout) {
-    return "Send Timeout Exception";
+    errorMessage = "Send Timeout Exception";
   } else if (e.type == DioExceptionType.receiveTimeout) {
-    return "Receive Timeout Exception";
+    errorMessage = "Receive Timeout Exception";
   } else if (e.type == DioExceptionType.connectionTimeout) {
-    return "Connection Timeout Exception";
+    errorMessage = "Connection Timeout Exception";
   } else if (e.type == DioExceptionType.badResponse) {
-    return "Bad Response Error";
+    errorMessage = "Bad Response Error";
   } else if (e.type == DioExceptionType.cancel) {
-    return "Request Cancelled Error";
+    errorMessage = "Request Cancelled Error";
   } else {
-    return "No Internet Connection";
+    errorMessage = "No Internet Connection";
   }
 
   // showErrorToast(context, errorMessage);
   // Create a custom DioException with your CustomException as the error
+  print("============== errorMessage ==== $errorMessage");
   final dioError = DioException(
     requestOptions: e.requestOptions,
     error: CustomException(errorMessage), // Pass your CustomException here
