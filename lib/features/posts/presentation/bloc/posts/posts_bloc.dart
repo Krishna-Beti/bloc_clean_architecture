@@ -19,13 +19,15 @@ class PostsBloc extends Bloc<PostsEvent, PostState> {
         emit(state.copyWith(isLoading: true, posts: []));
       }
       var response = await getPosts(event.skip);
+      print("=========== Response +++++++++++++ $response");
       response.fold(
-        (l) => emit(state.copyWith(errorMessage: l.message)),
+        (l) => emit(state.copyWith(errorMessage: l.message, isLoading: false, )),
         (r) {
           emit(state.copyWith(
             isLoading: false,
             isLazyLoading: false,
             posts: state.posts + (r.posts ?? []),
+            errorMessage: ""
           ));
         }
       );

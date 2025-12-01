@@ -21,9 +21,9 @@ final class PostState {
     String? errorMessage
   }) {
     return PostState(
-      posts: posts ?? this.posts,
-      isLazyLoading: isLazyLoading ?? this.isLazyLoading,
-      errorMessage: errorMessage ?? this.errorMessage,
+        posts: posts ?? this.posts,
+        isLazyLoading: isLazyLoading ?? this.isLazyLoading,
+        errorMessage: errorMessage ?? this.errorMessage,
         isLoading: isLoading ?? this.isLoading
     );
   }

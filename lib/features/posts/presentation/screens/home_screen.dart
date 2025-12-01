@@ -46,14 +46,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("List of Posts")),
+      appBar: AppBar(
+          title: Text("List of Posts"),
+        
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         child: BlocBuilder<PostsBloc, PostState>(
           builder: (context, state) {
             if (state.isLoading) {
               return Center(child: CircularProgressIndicator());
-            } else if (state.errorMessage.isNotEmpty) {
+            }
+            else if (state.errorMessage.isNotEmpty) {
               return Center(child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

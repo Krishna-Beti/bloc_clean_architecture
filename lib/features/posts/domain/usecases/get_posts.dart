@@ -4,7 +4,7 @@ import 'package:bloc_clean_architecture/features/posts/domain/entities/post.dart
 import 'package:bloc_clean_architecture/features/posts/domain/repository/post_repository.dart';
 import 'package:fpdart/src/either.dart';
 
-class GetPosts implements UseCase< PostEntity, String> {
+class GetPosts implements UseCase<PostEntity, String> {
   final PostRepository postRepository;
   GetPosts({required this.postRepository});
 
